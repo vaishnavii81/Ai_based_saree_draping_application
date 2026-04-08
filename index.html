@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI Saree Try-On | Photorealistic Virtual Draping</title>
+    <!-- Modern Typography: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h1>Lumière</h1>
+            </div>
+            <p class="subtitle">AI Saree Draping Studio</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            
+            <!-- Upload Section -->
+            <section id="upload-stage" class="stage active">
+                <div class="instruction">
+                    <h2>Create your look</h2>
+                    <p>Upload a full-body photo and a saree image to begin</p>
+                </div>
+
+                <div class="upload-cards">
+                    <!-- Person Upload -->
+                    <div class="upload-card" id="person-upload-card" onclick="document.getElementById('person-input').click()">
+                        <div class="card-glass"></div>
+                        <input type="file" id="person-input" accept="image/*" hidden>
+                        <div class="upload-content preview-container" id="person-preview-container">
+                            <i class="fa-regular fa-user action-icon"></i>
+                            <h3>Your Photo</h3>
+                            <p>Full body, front-facing</p>
+                        </div>
+                    </div>
+
+                    <!-- Saree Upload -->
+                    <div class="upload-card" id="saree-upload-card" onclick="document.getElementById('saree-input').click()">
+                        <div class="card-glass"></div>
+                        <input type="file" id="saree-input" accept="image/*" hidden>
+                        <div class="upload-content preview-container" id="saree-preview-container">
+                            <i class="fa-solid fa-border-all action-icon"></i>
+                            <h3>Saree Image</h3>
+                            <p>Fabric design</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="primary-btn pulse-glow" disabled>
+                    <span>Generate Try-On</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </section>
+
+            <!-- Loading Section -->
+            <section id="processing-stage" class="stage hidden">
+                <div class="scanner-container">
+                    <div class="orb"></div>
+                    <div class="scanning-lines"></div>
+                </div>
+                <h2 class="processing-title">Draping Saree <span class="dots">...</span></h2>
+                <div class="progress-steps">
+                    <div class="step active" id="step-1"><i class="fa-solid fa-check"></i> Analyzing pose keypoints</div>
+                    <div class="step" id="step-2"><i class="fa-solid fa-scissors"></i> Segmenting body structure</div>
+                    <div class="step" id="step-3"><i class="fa-solid fa-layer-group"></i> Simulating fabric physics</div>
+                    <div class="step" id="step-4"><i class="fa-solid fa-camera"></i> Photorealistic rendering</div>
+                </div>
+            </section>
+
+            <!-- Result Section -->
+            <section id="result-stage" class="stage hidden">
+                <div class="result-header">
+                    <h2>Your Draped Look</h2>
+                </div>
+                <div class="result-container glass-panel">
+                    <img id="result-image" src="" alt="AI Draped Saree">
+                    <div class="image-overlay">
+                        <span class="badge"><i class="fa-solid fa-check-circle"></i> AI Rendered</span>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="secondary-btn" id="reset-btn">
+                        <i class="fa-solid fa-rotate-left"></i> Try Another
+                    </button>
+                    <a id="download-btn" class="primary-btn glow-btn" download="ai-saree-drape.png">
+                        <i class="fa-solid fa-download"></i> Download HD
+                    </a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
